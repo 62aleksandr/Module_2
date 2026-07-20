@@ -1,4 +1,4 @@
 #pragma once
 
-#define WIFI_SSID "MagentaWLAN-LFDT"
-#define WIFI_PASS "82090897414409177139"
+#define WIFI_SSID "Magent"
+#define WIFI_PASS "8209"

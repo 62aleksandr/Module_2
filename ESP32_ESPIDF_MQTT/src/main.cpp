@@ -161,8 +161,7 @@ void handle_mqtt_message(const char *topic, const char *data)
 		}
 	}
 
-	// Неизвестная команда
-	else
+		else
 	{
 		ESP_LOGW(TAG, "Unknown command: %s", data);
 	}
