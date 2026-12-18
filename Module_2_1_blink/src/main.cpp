@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <etl/vector.h> // Підключення бібліотеки ETL
 
 class Config
 {
@@ -50,12 +51,16 @@ private:
 // constexpr uint8_t LED_PIN = LED_BUILTIN;
 // constexpr uint32_t BLINK_PERIOD_MS = 500;
 
-// Об'єкт світлодіода
-Led led(Config::LED_PIN);
+// Контейнер etl::vector з максимальною місткістю на 2 об'єкти Led
+etl::vector<Led, 2> leds;
 
 void setup()
 {
-  led.init();
+  // Додаємо один об'єкт Led у контейнер
+  leds.emplace_back(Config::LED_PIN);  
+  // Ініціалізуємо перший (і єдиний) світлодіод у контейнері
+  leds[0].init();
+
 }
 
 void loop()
@@ -68,13 +73,14 @@ void loop()
   {
     lastToggleTime = currentTime;
 
-    if (led.state() == LedState::Off)
+    // Використовуємо перший елемент контейнера (leds[0])
+    if (leds[0].state() == LedState::Off)
     {
-      led.set(LedState::On);
+      leds[0].set(LedState::On);
     }
     else
     {
-      led.set(LedState::Off);
+      leds[0].set(LedState::Off);
     }
   }
 

@@ -1,16 +1,16 @@
 #include <Arduino.h>
 
-#define BUTTON_PIN 0 // GPIO0 (button, use INPUT_PULLUP)
-#define LED_PIN 16   // GPIO16 (LED)
+#define BUTTON_PIN 0        // GPIO0 (button, use INPUT_PULLUP)
+#define LED_PIN LED_BUILTIN // GPIO16 (LED)
 
 #define BLINK_DELAY_MS 500
 
-// volatile bool button_pressed = false;
 bool button_pressed = false;
 
 void IRAM_ATTR button_isr()
 {
-  button_pressed = true;
+
+  button_pressed = (digitalRead(BUTTON_PIN) == LOW);
 }
 
 void setup()
@@ -19,7 +19,7 @@ void setup()
   pinMode(LED_PIN, OUTPUT);
   attachInterrupt(digitalPinToInterrupt(BUTTON_PIN),
                   button_isr,
-                  FALLING);
+                  CHANGE);
 }
 
 void loop()
