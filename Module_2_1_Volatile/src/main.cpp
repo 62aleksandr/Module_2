@@ -6,6 +6,7 @@
 #define BLINK_DELAY_MS 500
 
 bool button_pressed = false;
+// Interrupt Service Routine (ISR) for button press
 
 void IRAM_ATTR button_isr()
 {
