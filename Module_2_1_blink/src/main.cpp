@@ -60,7 +60,7 @@ void setup()
 
 void loop()
 {
-  static uint32_t lastToggleTime = 0;
+  static uint32_t lastToggleTime;
 
   uint32_t currentTime = millis();
 

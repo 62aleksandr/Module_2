@@ -1,11 +1,11 @@
 #include <Arduino.h>
 
-#define BUTTON_PIN 0        // GPIO0 (button, use INPUT_PULLUP)
-#define LED_PIN LED_BUILTIN // GPIO16 (LED)
+constexpr int BUTTON_PIN = 0;        // GPIO0 (button, use INPUT_PULLUP)
+constexpr int LED_PIN = LED_BUILTIN; // GPIO16 (LED)
 
-#define BLINK_DELAY_MS 500
+constexpr int BLINK_DELAY_MS = 500;
 
-bool button_pressed = false;
+volatile bool button_pressed = false;
 // Interrupt Service Routine (ISR) for button press
 
 void IRAM_ATTR button_isr()
