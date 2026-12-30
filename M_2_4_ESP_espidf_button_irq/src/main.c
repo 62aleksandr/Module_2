@@ -11,7 +11,7 @@
 
 static const char *TAG = "irq-delay";
 
-#define LED_GPIO GPIO_NUM_14 // Вбудований світлодіод
+#define LED_GPIO GPIO_NUM_14 // світлодіод
 #define BTN_GPIO GPIO_NUM_0	 // Вбудована кнопка BOOT
 #define DEBOUNCE_MS 40		 // Затримка для фільтрації брязкоту при натисканні
 #define RELEASE_GUARD_MS 40	 // Затримка для фільтрації брязкоту при відпусканні
